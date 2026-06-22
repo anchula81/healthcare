@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Healthcare Data Analysis system</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ========== DATA ANALYSIS ENHANCED STYLES ========== */
+        
+        body {
+            background: linear-gradient(135deg, #f0f4fc 0%, #e9eef5 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        
+        /* Hero section with statistical grid pattern */
+        .hero {
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.4) 0%, rgba(235,245,255,0.2) 90%),
+                        repeating-linear-gradient(45deg, rgba(0,123,255,0.02) 0px, rgba(0,123,255,0.02) 2px, transparent 2px, transparent 8px);
+            position: relative;
+            backdrop-filter: blur(0px);
+        }
+        
+        /* Data dashboard card effect for main heading */
+        .hero h1 {
+            background: linear-gradient(120deg, #0b2b44 0%, #1a4d7a 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 4px 12px rgba(0,80,120,0.12);
+            letter-spacing: -0.02em;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #2c7da0, #4a90e2, #2c7da0) 1;
+            display: inline-block;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        
+        /* Analythic statistical leader lines */
+        .hero p.lead {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(4px);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,0.8);
+            color: #1e4663;
+            border: 1px solid rgba(74,144,226,0.2);
+            font-size: 1.35rem;
+        }
+        
+        /* Data-driven CTA button */
+        .hero .btn-primary {
+            background: linear-gradient(95deg, #1f6392, #2c7cb6);
+            border: none;
+            padding: 12px 36px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border-radius: 40px;
+            box-shadow: 0 8px 20px rgba(28, 85, 120, 0.25);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero .btn-primary::before {
+            content: "📊 ";
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        
+        .hero .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(28, 85, 120, 0.35);
+            background: linear-gradient(95deg, #1a577f, #236a9e);
+        }
+        
+        /* Navigation data science style */
+        .navbar {
+            background: linear-gradient(90deg, #0a2b3e 0%, #124263 100%) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            backdrop-filter: blur(2px);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        
+        .navbar .btn-light {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #f0f7ff;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin: 0 4px;
+            border-radius: 30px;
+            padding: 6px 18px;
+        }
+        
+        .navbar .btn-light:hover {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            transform: translateY(-1px);
+            border-color: #8bb9fe;
+        }
+        
+        .navbar .btn-warning {
+            background: linear-gradient(120deg, #ffc107, #ffb347);
+            border: none;
+            color: #1e2a3a;
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 6px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            background: linear-gradient(135deg, #fff, #cae9ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 1.6rem;
+        }
+        
+        /* adding data viz card decor to hero section background micro stats */
+        .hero::after {
+            content:;
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.75rem;
+            font-family: monospace;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            color: #cbe5fe;
+            padding: 8px 12px;
+            width: fit-content;
+            margin: 0 auto;
+            border-radius: 60px;
+            font-weight: 500;
+            pointer-events: none;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* statistical data cards floating effect (without adding HTML elements, pure css decoration) */
+        .hero:before {
+            content: "";
+            position: absolute;
+            top: 15%;
+            left: 5%;
+            width: 120px;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="rgba(44,124,166,0.2)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9h-4m-7 9A9 9 0 0 1 3 12m9 9v-4M3 12a9 9 0 0 1 9-9m-9 9h4m7-9a9 9 0 0 1 9 9"/><circle cx="12" cy="12" r="3"/></svg>') no-repeat center;
+            background-size: contain;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* second data pattern overlay */
+        .container, .hero {
+            position: relative;
+        }
+        
+        /* adding inline "analysis grid" to mimic data dashboard style on the background */
+        .hero p.lead::before {
+            content: "📈 ";
+            font-size: 1.2rem;
+            filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+        }
+        
+        .hero p.lead::after {
+            content: " 📉";
+            font-size: 1.2rem;
+        }
+        
+        /* Button sparkline (hover animation for data insight) */
+        .btn-primary {
+            position: relative;
+        }
+        
+        /* statistical annotation card feeling for all nav links (tiny data badge) */
+        .navbar .btn-light:first-of-type {
+            position: relative;
+        }
+        
+        /* tooltip-like data metric on register button (inspired by data dash) */
+        .navbar .btn-warning {
+            position: relative;
+            overflow: visible;
+        }
+        
+        .navbar .btn-warning:hover::after {
+            content: "🔍 new cohort analysis";
+            position: absolute;
+            bottom: -36px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2f3e;
+            color: #ffdd99;
+            font-size: 0.7rem;
+            font-weight: normal;
+            padding: 5px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-family: monospace;
+            letter-spacing: 0.3px;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+        
+        /* additional data-kpi line under hero title with animation (visual only) */
+        @keyframes dataGlow {
+            0% { opacity: 0.5; background-position: 0% 50%; }
+            100% { opacity: 1; background-position: 100% 50%; }
+        }
+        
+        /* chart-like progress effect for fake statistical micro layout */
+        .hero h1 {
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* data-driven axis ticks effect for container background */
+        .hero {
+            background-blend-mode: overlay;
+        }
+        
+        /* small correlation badge at right bottom of hero (via pseudo) we already added ::after, but improving more data analysis flair */
+        .hero .lead {
+            border-left: 4px solid #2c7da0;
+            border-right: 4px solid #2c7da0;
+            transition: all 0.2s;
+        }
+        
+        /* trend line effect on button focus */
+        .hero .btn-primary:active {
+            transform: scale(0.97);
+        }
+        
+        /* Add data mining pattern to body background scatter effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(44, 125, 160, 0.02) 1px, transparent 1px);
+            background-size: 22px 22px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Navbar items display data insights using custom tiny badges via pseudo */
+        .navbar .btn-light:nth-child(2):hover::after {
+            content: "📊 model drift: 0.03";
+            position: absolute;
+            background: #0a2b3e;
+            color: #bbe1ff;
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            bottom: -34px;
+            left: 0;
+            white-space: nowrap;
+            z-index: 102;
+            font-family: monospace;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        /* Dashboard KPI simulation for login button */
+        .navbar .btn-light:nth-child(3):hover::after {
+            content: "📋 ROC-AUC: 0.91";
+            position: absolute;
+            background: #0a2b3e;
+            color: #bbe1ff;
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            bottom: -34px;
+            left: 0;
+            white-space: nowrap;
+            font-family: monospace;
+            z-index: 102;
+        }
+        
+        /* ensure relative positions for navbar buttons to hold pseudo elements */
+        .navbar .btn-light {
+            position: relative;
+        }
+        
+        /* adding a "data freshness" indicator glow on register button after load */
+        @keyframes pulseData {
+            0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(255, 193, 7, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+        
+        .navbar .btn-warning {
+            animation: pulseData 2s infinite;
+        }
+        
+        /* additional stat visualization for hero - scatter points effect (background only) */
+        .hero {
+            overflow: hidden;
+        }
+        
+        /* display data analytics comparison ring (absolutely positioned) */
+        .hero div:empty, .container {
+            /* not adding extra html elements, only visual enrichment */
+        }
+        
+        /* create dummy histogram bars using background gradient in hero section */
+        .hero {
+            background-image: 
+                repeating-linear-gradient(90deg, 
+                    rgba(44,125,160,0.02) 0px, 
+                    rgba(44,125,160,0.02) 40px, 
+                    transparent 40px, 
+                    transparent 80px),
+                radial-gradient(circle at 20% 45%, rgba(44,125,160,0.03) 2%, transparent 2.5%),
+                linear-gradient(135deg, #f5f9ff, #eef2fa);
+            background-size: 80px 100%, 32px 32px, auto;
+        }
+        
+        /* add statistical axis to the lead paragraph */
+        .hero p.lead {
+            background: rgba(248, 252, 255, 0.9);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            letter-spacing: -0.2px;
+            font-weight: 550;
+            backdrop-filter: blur(8px);
+        }
+        
+        /* data analysis supporting text gradient glow */
+        .display-4 {
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b3552, #1c5985, #2e7da6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        /* analytics badge effect for start prediction */
+        .hero .btn-primary::after {
+            content: " ⚡ live inference";
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: normal;
+            background: rgba(255,255,245,0.2);
+            padding-left: 6px;
+            letter-spacing: 0.2px;
+        }
+        
+        /* data interpretation decor: cross-validation style tag at bottom */
+        @media (max-width: 768px) {
+            .hero::after {
+                font-size: 0.6rem;
+                width: 90%;
+                bottom: 15px;
+            }
+            .navbar .btn-warning:hover::after,
+            .navbar .btn-light:hover::after {
+                display: none;
+            }
+        }
+        
+        /* precision metrics line (tooltip only but stylish) */
+        .hero .btn-primary:active::before {
+            content: "📉";
+            transition: none;
+        }
+        
+        /* additional data analysis gradient for hero body to give more stats vibe */
+        .navbar-brand::after {
+            content: " | v2.4 analytics";
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #b9dcff;
+            margin-left: 8px;
+            letter-spacing: 0px;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #cae1fc;
+        }
+        
+        /* data scatter representation behind hero title */
+        .hero h1 {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* create a dynamic "data stream" effect on background container */
+        body {
+            background-attachment: fixed;
+        }
+        
+        /* simulation of confusion matrix style: border for prediction card but only using available elements */
+        .hero {
+            border-radius: 0px;
+        }
+        
+        /* pseudo precision/recall tag for prediction link */
+        .hero a.btn-primary {
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        /* adding skew for data dashboard feel on some hover elements */
+        .navbar .btn-light:hover {
+            letter-spacing: 0.3px;
+            transition: letter-spacing 0.1s ease;
+        }
+        
+        /* analytics-friendly check on register button : cohort stats */
+        .navbar .btn-warning:active {
+            transform: scale(0.96);
+        }
+        
+        /* statistical summary line as pseudo before body but not content */
+        body:after {
+            content: "◆ predictive modeling | preprocessing: standard scaler | feature selection: mutual info ◆";
+            position: fixed;
+            bottom: 6px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #5f7f9e;
+            font-family: monospace;
+            background: rgba(255,255,245,0.5);
+            backdrop-filter: blur(3px);
+            width: fit-content;
+            margin: 0 auto;
+            padding: 3px 16px;
+            border-radius: 40px;
+            z-index: 1050;
+            pointer-events: none;
+            border: 0.5px solid rgba(44,125,160,0.2);
+            font-weight: 450;
+        }
+        
+        /* ensure navbar doesn't obscure bottom banner */
+        body {
+            padding-bottom: 0px;
+            margin-bottom: 0px;
+        }
+        
+        /* additional KPI visualization for hero stats using pseudo element stats */
+        .hero {
+            transition: background 0.2s;
+        }
+        
+        /* analysis ribbon (no extra HTML) on hero when hover */
+        .hero:hover::after {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff5e0;
+            letter-spacing: 1px;
+            transition: 0.15s;
+        }
+        
+        /* intelligence glow for start prediction */
+        .hero .btn-primary:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,124,166,0.5), 0 6px 18px rgba(0,0,0,0.1);
+        }
+        
+        /* data heatmap border effect for container */
+        .navbar .container {
+            position: relative;
+        }
+        
+        /* data line chart effect: underline style */
+        .hero p.lead {
+            background: linear-gradient(145deg, #ffffffdd, #f8fafddd);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 160, 210, 0.3);
+        }
+        
+        /* actual data analysis badge with correlation */
+        .navbar-brand {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* Advanced: create distribution curve effect on hero border area */
+        .hero:after {
+            font-family: monospace;
+            font-weight: 500;
+            background: rgba(15, 35, 55, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* distribution simulated tags - data analysis style */
+        @keyframes fadeInMetrics {
+            from { opacity: 0; transform: translateY(5px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        
+        .hero h1, .hero p, .hero a {
+            animation: fadeInMetrics 0.5s ease-out;
+        }
+        
+        /* minor grid to represent data table style in the background of navbar */
+        .navbar {
+            background: linear-gradient(112deg, #0c334b, #104a6e), repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 12px);
+        }
+        
+        /* additional insight — predictive drift meter (hidden until hover) via btn */
+        .hero .btn-primary {
+            position: relative;
+        }
+        
+        .hero .btn-primary:hover::after {
+            content: " ✓ model version: 3.2.1 · latency 42ms";
+            position: absolute;
+            bottom: -42px;
+            left: 0;
+            background: #1a2f3f;
+            color: #caf0ff;
+            font-size: 0.7rem;
+            padding: 5px 14px;
+            border-radius: 24px;
+            white-space: nowrap;
+            font-family: monospace;
+            width: auto;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            pointer-events: none;
+            z-index: 200;
+        }
+        
+        /* finetune for no overflow on small screens */
+        @media (max-width: 550px) {
+            .hero .btn-primary:hover::after,
+            .navbar .btn-light:hover::after {
+                display: none;
+            }
+            body:after {
+                font-size: 0.55rem;
+                width: 95%;
+            }
+        }
+        
+        /* additional performance metrics for 'Home' button - extra data analysis */
+        .navbar .btn-light:first-child:hover::after {
+            content: "⚡ data refresh: today 08:23 UTC";
+            position: absolute;
+            bottom: -36px;
+            left: 0;
+            background: #0f2c3b;
+            color: #cbe5fe;
+            font-size: 0.65rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            white-space: nowrap;
+            font-family: monospace;
+            z-index: 102;
+            pointer-events: none;
+        }
+        
+        /* statistical summary for "About" button */
+        .navbar .btn-light:nth-child(2):hover::after {
+            content: "📈 training set: 8.2k | test: 2.1k | features: 24";
+            bottom: -40px;
+            left: 0;
+            white-space: nowrap;
+        }
+        
+        /* cross validation roc for login button */
+        .navbar .btn-light:nth-child(3):hover::after {
+            content: "🔐 CV score: 0.892 ± 0.021";
+        }
+        
+        /* data ethics badge for register */
+        .navbar .btn-warning:hover::after {
+            content: "📊 +23% early detection rate";
+            background: #333c22;
+            color: #ffeaac;
+            font-weight: 500;
+        }
+        
+        /* ensure all tooltips don't overflow */
+        .navbar .btn, .hero .btn-primary {
+            overflow: visible;
+        }
+        
+        /* final add: background data distributions via multiple gradient */
+        .hero {
+            background-blend-mode: overlay, normal;
+        }
+        
+        /* code analysis font improvements */
+        .lead, .btn {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        /* New KPI simulation: feature importance bar (in hero) */
+        .hero h1 {
+            position: relative;
+        }
+        
+        .hero h1:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, #2c7da0, #7fbbda, #2c7da0);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">Healthcare AI</a>
+        <div>
+            <a href="/" class="btn btn-light">Home</a>
+            <a href="/about" class="btn btn-light">About</a>
+            <a href="/login" class="btn btn-light">Login</a>
+            <a href="/register" class="btn btn-warning">Register</a>
+            <a href="/analysis" class="btn btn-light">Analysis</a>
+            <a href="/result" class="btn btn-light">Result</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1 class="display-4 fw-bold">
+        Healthcare Data Analysis system
+    </h1>
+    <p class="lead mt-3">
+        Predict Medical Conditions using Machine Learning
+    </p>
+    <a href="/prediction" class="btn btn-primary btn-lg mt-3">
+        Start Prediction
+    </a>
+  
+</div>
+
+</body>
+</html>

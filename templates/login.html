@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Healthcare AI Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d4e2f5 100%);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Premium Design - Consistent with other pages */
+        .navbar {
+            background: linear-gradient(90deg, #0b2b44 0%, #1a4d7a 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding: 0.8rem 0;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #fff, #a8d8ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        
+        .navbar-brand small {
+            font-size: 0.7rem;
+            color: #7ab3c8;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #b8dcff;
+            font-weight: 400;
+            margin-left: 6px;
+        }
+        
+        .navbar .nav-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #f0f7ff;
+            font-weight: 500;
+            padding: 6px 20px;
+            border-radius: 30px;
+            margin: 0 4px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .navbar .nav-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-1px);
+            border-color: #8bb9fe;
+            color: white;
+        }
+        
+        .navbar .nav-btn.active {
+            background: #ffc107;
+            color: #1e2a3a;
+            border-color: #ffc107;
+            font-weight: 600;
+        }
+        
+        /* Split Screen Layout */
+        .split-container {
+            display: flex;
+            min-height: calc(100vh - 76px);
+            width: 100%;
+        }
+        
+        /* Left Panel - Form Section */
+        .form-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            border: none;
+            background: transparent;
+        }
+        
+        .login-card .card-body {
+            padding: 2rem 1.5rem;
+        }
+        
+        .logo-badge {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo-badge .health-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #1f6392, #2c7cb6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .login-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b2b44, #1a4d7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-subtitle {
+            color: #6c7e91;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group-custom {
+            position: relative;
+        }
+        
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aaebf;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+        
+        .form-control-custom {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            background: #fefefe;
+        }
+        
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #2c7cb6;
+            box-shadow: 0 0 0 3px rgba(44,124,182,0.2);
+        }
+        
+        .btn-login {
+            background: linear-gradient(95deg, #1f6392, #2c7cb6);
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 40px;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(28,85,120,0.25);
+            color: white;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(28,85,120,0.35);
+            background: linear-gradient(95deg, #1a577f, #236a9e);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #5a6e7f;
+        }
+        
+        .register-link a {
+            color: #2c7cb6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        
+        .register-link a:hover {
+            color: #1a577f;
+            text-decoration: underline;
+        }
+        
+        /* Right Panel - Image & Stats Section */
+        .image-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #0b2b44 0%, #1a4d7a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="white" d="M20,20 L30,20 L25,28 Z M70,70 L80,70 L75,78 Z M45,45 L55,45 L50,53 Z"/><circle cx="50" cy="50" r="2" fill="white"/><circle cx="30" cy="70" r="2" fill="white"/><circle cx="70" cy="30" r="2" fill="white"/></svg>') repeat;
+            background-size: 30px;
+            pointer-events: none;
+        }
+        
+        .image-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 500px;
+        }
+        
+        .main-illustration {
+            margin-bottom: 2rem;
+        }
+        
+        .main-illustration svg {
+            width: 280px;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+        
+        .welcome-text {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.18);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffd966;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin-top: 2rem;
+            padding: 1rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .feature-item i {
+            width: 24px;
+            font-size: 1.1rem;
+            color: #ffd966;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .split-container {
+                flex-direction: column;
+            }
+            
+            .form-panel {
+                min-height: 60vh;
+            }
+            
+            .image-panel {
+                min-height: 40vh;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .welcome-text {
+                font-size: 1.5rem;
+            }
+            
+            .main-illustration svg {
+                width: 200px;
+            }
+            
+            .navbar .nav-btn {
+                padding: 4px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .image-content {
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+        
+        /* Additional Polish */
+        .or-divider {
+            text-align: center;
+            margin: 1rem 0;
+            position: relative;
+        }
+        
+        .or-divider::before,
+        .or-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .or-divider::before {
+            left: 0;
+        }
+        
+        .or-divider::after {
+            right: 0;
+        }
+        
+        .or-divider span {
+            background: white;
+            padding: 0 10px;
+            color: #9aaebf;
+            font-size: 0.8rem;
+        }
+        
+        .demo-credentials {
+            background: #f8fafd;
+            border-radius: 12px;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            text-align: center;
+            border: 1px dashed #cbd5e1;
+            color: #5a6e7f;
+        }
+        
+        .demo-credentials code {
+            background: #eef2f5;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            Healthcare AI <small>predictive analytics</small>
+        </a>
+        <div class="d-flex">
+            <a href="/" class="nav-btn">Home</a>
+            <a href="/about" class="nav-btn">About</a>
+            <a href="/login" class="nav-btn active">Login</a>
+            <a href="/prediction" class="nav-btn">Prediction</a>
+            <a href="/register" class="nav-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="split-container">
+    <!-- Left Side: Login Form -->
+    <div class="form-panel">
+        <div class="login-card">
+            <div class="card-body">
+                <div class="logo-badge">
+                    <i class="fas fa-heartbeat health-icon"></i>
+                </div>
+                <h2 class="login-title text-center">Welcome Back</h2>
+                <p class="login-subtitle text-center">Sign in to access your healthcare dashboard</p>
+                
+                <form method="POST">
+                    <div class="form-group">
+                        <div class="input-group-custom">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" class="form-control-custom" placeholder="Email Address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-group-custom">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" class="form-control-custom" placeholder="Password" required>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-arrow-right-to-bracket" style="margin-right: 8px;"></i> Login
+                    </button>
+                </form>
+                
+              
+                
+          
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Side: Image + Stats / Healthcare Visual -->
+    <div class="image-panel">
+        <div class="image-content">
+            <div class="main-illustration">
+                <!-- Medical & Data Analysis SVG Illustration -->
+                <svg viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="250" rx="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                    <!-- Heart monitor line -->
+                    <path d="M40 140 L70 140 L80 120 L95 160 L110 110 L125 150 L140 130 L160 130" stroke="#ffd966" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <!-- Data bars -->
+                    <rect x="50" y="190" width="25" height="30" fill="#4a9fd8" opacity="0.8" rx="3"/>
+                    <rect x="85" y="170" width="25" height="50" fill="#ffd966" opacity="0.9" rx="3"/>
+                    <rect x="120" y="180" width="25" height="40" fill="#6db3e6" opacity="0.8" rx="3"/>
+                    <rect x="155" y="160" width="25" height="60" fill="#ffd966" opacity="0.9" rx="3"/>
+                    <rect x="190" y="195" width="25" height="25" fill="#4a9fd8" opacity="0.8" rx="3"/>
+                    
+                    <!-- Stethoscope icon -->
+                    <circle cx="230" cy="100" r="15" stroke="white" stroke-width="2" fill="none"/>
+                    <path d="M230 115 L230 140 L245 145" stroke="white" stroke-width="2" fill="none"/>
+                    <circle cx="250" cy="145" r="8" stroke="white" stroke-width="2" fill="none"/>
+                    
+                    <!-- AI Brain / Circuit nodes -->
+                    <circle cx="70" cy="70" r="6" fill="#ffd966" opacity="0.7"/>
+                    <circle cx="100" cy="50" r="4" fill="#92c6f0" opacity="0.7"/>
+                    <circle cx="130" cy="65" r="5" fill="#ffd966" opacity="0.6"/>
+                    <line x1="76" y1="70" x2="96" y2="54" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                    <line x1="104" y1="54" x2="125" y2="65" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                    
+                    <!-- DNA double helix abstract -->
+                    <path d="M210 45 Q220 55 210 65 Q200 75 210 85" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+                    <path d="M225 45 Q215 55 225 65 Q235 75 225 85" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+            
+            <div class="welcome-text">
+                AI-Powered Healthcare Analytics
+            </div>
+            <p style="opacity: 0.85; font-size: 0.9rem;">
+                Intelligent predictions. Real-time insights. Data-driven patient care.
+            </p>
+            
+      
+            
+         
+            
+            <!-- Trust Badge -->
+            <div style="margin-top: 1rem; font-size: 0.7rem; opacity: 0.7;">
+                <i class="fas fa-certificate"></i> Certified Healthcare AI Solution
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subtle animation for stat numbers -->
+<script>
+    const observerOptions = {
+        threshold: 0.3,
+        rootMargin: "0px"
+    };
+    
+    const animateNumbers = (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumbers = entry.target.querySelectorAll('.stat-number');
+                statNumbers.forEach(el => {
+                    if (!el.hasAttribute('data-animated')) {
+                        el.setAttribute('data-animated', 'true');
+                        el.style.transform = 'scale(1.05)';
+                        setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+                    }
+                });
+            }
+        });
+    };
+    
+    const observer = new IntersectionObserver(animateNumbers, observerOptions);
+    const statsGrid = document.querySelector('.stats-grid');
+    if (statsGrid) observer.observe(statsGrid);
+</script>
+
+</body>
+</html>

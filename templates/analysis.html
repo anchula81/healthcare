@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Healthcare Analysis Dashboard | AI Insights</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #eef2f7 0%, #e0e8f0 100%);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Premium Design */
+        .navbar {
+            background: linear-gradient(90deg, #0b2b44 0%, #1a4d7a 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #fff, #a8d8ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        
+        .navbar-brand small {
+            font-size: 0.7rem;
+            color: #7ab3c8;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #b8dcff;
+            font-weight: 400;
+            margin-left: 6px;
+        }
+        
+        .navbar .nav-btn {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #f0f7ff;
+            font-weight: 500;
+            padding: 6px 20px;
+            border-radius: 30px;
+            margin: 0 4px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .navbar .nav-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-1px);
+            border-color: #8bb9fe;
+            color: white;
+        }
+        
+        .navbar .nav-btn.active {
+            background: #ffc107;
+            color: #1e2a3a;
+            border-color: #ffc107;
+            font-weight: 600;
+        }
+        
+        /* Sidebar Styling */
+        .sidebar {
+            height: calc(100vh - 76px);
+            position: sticky;
+            top: 76px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+            border-right: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+        }
+        
+        .sidebar h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b2b44, #1a4d7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        
+        .sidebar h3 i {
+            background: linear-gradient(135deg, #1f6392, #2c7cb6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 1.4rem;
+        }
+        
+        .upload-section {
+            background: #f0f4fa;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2edf7;
+        }
+        
+        .upload-section label {
+            font-weight: 600;
+            color: #1e4663;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .upload-section .form-control {
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+        
+        .upload-section .form-control:focus {
+            border-color: #2c7cb6;
+            box-shadow: 0 0 0 3px rgba(44,124,182,0.2);
+        }
+        
+        .upload-btn {
+            background: linear-gradient(95deg, #1f6392, #2c7cb6);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(28,85,120,0.3);
+        }
+        
+        .analysis-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .analysis-btn {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #1e4663;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .analysis-btn i {
+            width: 24px;
+            font-size: 1.1rem;
+            color: #2c7cb6;
+        }
+        
+        .analysis-btn:hover {
+            background: linear-gradient(95deg, #1f6392, #2c7cb6);
+            color: white;
+            border-color: #2c7cb6;
+            transform: translateX(5px);
+        }
+        
+        .analysis-btn:hover i {
+            color: white;
+        }
+        
+        /* Graph Area */
+        .graph-container {
+            padding: 2rem;
+            min-height: calc(100vh - 76px);
+            background: #f8fafc;
+            overflow-y: auto;
+        }
+        /* Chart Animation */
+
+.chart-card {
+    animation: fadeZoom 0.8s ease;
+}
+
+.chart-card img {
+    animation: chartRise 1s ease;
+    transform-origin: center;
+}
+
+/* Pie Chart Rotation */
+.chart-card img[alt*="pie"],
+.chart-card img[alt*="Pie"] {
+    animation: pieRotate 1.5s ease;
+}
+
+/* Fade + Zoom */
+@keyframes fadeZoom {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* Bottom to Top */
+@keyframes chartRise {
+
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Pie Rotation */
+@keyframes pieRotate {
+
+    from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+}
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .dashboard-header h2 {
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b2b44, #1a4d7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+        
+        .dataset-badge {
+            background: #e8f0fe;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            color: #1f6392;
+        }
+        
+        .dataset-badge i {
+            margin-right: 6px;
+        }
+        
+        /* Chart Card */
+        .chart-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+        
+        .chart-card img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .placeholder-card {
+            background: linear-gradient(135deg, #ffffff, #f5f9ff);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .placeholder-card i {
+            font-size: 4rem;
+            color: #9aaebf;
+            margin-bottom: 1rem;
+        }
+        
+        .placeholder-card h4 {
+            color: #5a6e7f;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Scrollbar Styling */
+        .sidebar::-webkit-scrollbar,
+        .graph-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #2c7cb6;
+            border-radius: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+            
+            .graph-container {
+                padding: 1rem;
+            }
+            
+            .analysis-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e2e8f0;
+            border-top-color: #2c7cb6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Insight alert styling */
+        .insight-alert {
+            background: #e8f4fd;
+            border-left: 4px solid #2c7cb6;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="/">
+            Healthcare AI <small>predictive analytics</small>
+        </a>
+        <div class="d-flex">
+            <a href="/" class="nav-btn">Home</a>
+            <a href="/about" class="nav-btn">About</a>
+            <a href="/login" class="nav-btn">Login</a>
+            <a href="/prediction" class="nav-btn">Prediction</a>
+            <a href="/analysis" class="nav-btn active">Analysis</a>
+            <a href="/register" class="nav-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid p-0">
+    <div class="row g-0">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar">
+            <h3>
+                <i class="fas fa-chart-line"></i>
+                Analysis Tools
+            </h3>
+            
+    <!-- Upload Section -->
+
+<div class="upload-section">
+
+    <label>
+
+        <i class="fas fa-cloud-upload-alt"></i>
+
+        Upload Dataset (CSV)
+
+    </label>
+
+    <!-- IMPORTANT -->
+    <!-- id="uploadForm" added -->
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        action="/analysis"
+        id="uploadForm"
+    >
+
+        <!-- IMPORTANT -->
+        <!-- id="fileInput" added -->
+
+        <input
+            type="file"
+            name="file"
+            class="form-control"
+            accept=".csv"
+            id="fileInput"
+            required
+        >
+
+        <!-- Hidden field -->
+
+        <input
+            type="hidden"
+            name="upload_file"
+            value="true"
+        >
+
+        <button
+            type="submit"
+            class="btn btn-primary upload-btn mt-3"
+        >
+
+            <i class="fas fa-upload"></i>
+
+            Upload & Load Dataset
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- Analysis Buttons Form -->
+
+<form method="POST" action="/analysis">
+
+    <div class="analysis-buttons">
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="medical_condition"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-thermometer-half"></i>
+
+            Medical Condition Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="age"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-calendar-alt"></i>
+
+            Age Distribution Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="gender"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-venus-mars"></i>
+
+            Gender Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="billing"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-dollar-sign"></i>
+
+            Billing Amount Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="insurance"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-shield-alt"></i>
+
+            Insurance Provider Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="blood"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-tint"></i>
+
+            Blood Group Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="medication"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-pills"></i>
+
+            Medication Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="test"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-flask"></i>
+
+            Test Result Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="admission"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-procedures"></i>
+
+            Admission Type Analysis
+
+        </button>
+
+        <button
+            type="submit"
+            name="analysis_type"
+            value="correlation"
+            class="analysis-btn"
+        >
+
+            <i class="fas fa-th-large"></i>
+
+            Correlation Heatmap
+
+        </button>
+
+    </div>
+
+</form>
+        </div>
+        
+        <!-- Graph Area -->
+        <div class="col-md-9 col-lg-10 graph-container" id="graphContainer">
+            <div class="dashboard-header">
+                <h2>
+                    <i class="fas fa-chart-pie"></i> Analytics Dashboard
+                </h2>
+                {% if session.get('dataset_path') %}
+                <div class="dataset-badge">
+                    <i class="fas fa-database"></i> Dataset Ready for Analysis
+                </div>
+                {% else %}
+                <div class="dataset-badge">
+                    <i class="fas fa-exclamation-triangle"></i> No Dataset Loaded
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- FIXED STRUCTURE: Proper if-else with no dangling else -->
+            {% if chart %}
+            <!-- Graph display section when chart exists -->
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-bold text-primary">
+                        <i class="fas fa-chart-bar"></i>
+                        Analysis Result
+                    </h5>
+                    <span class="badge bg-success bg-opacity-25 text-success">
+                        <i class="fas fa-check"></i>
+                        Generated
+                    </span>
+                </div>
+                <img src="data:image/png;base64,{{ chart }}"
+     class="img-fluid animated-chart"
+     alt="Analysis Chart">
+            </div>
+            
+            <!-- Additional insights section based on analysis type -->
+            <div class="row mt-3">
+                <div class="col-12">
+                    <div class="alert insight-alert border-0 rounded-4">
+                        <i class="fas fa-lightbulb"></i> <strong>Insight:</strong> 
+                        {% if 'medical_condition' in chart %}
+                            This bar chart shows the distribution of medical conditions in your dataset. Use this to identify the most common health issues among patients.
+                        {% elif 'age' in chart and 'distribution' in chart %}
+                            Age distribution helps identify demographic patterns in patient data, useful for targeted healthcare planning.
+                        {% elif 'gender' in chart %}
+                            Pie chart visualization of gender distribution in the healthcare records, showing patient demographics.
+                        {% elif 'billing' in chart %}
+                            Scatter plot showing relationship between patient age and billing amount, revealing cost patterns across different age groups.
+                        {% elif 'correlation' in chart %}
+                            Heatmap showing correlation between numerical features in the dataset, highlighting key relationships between healthcare metrics.
+                        {% elif 'insurance' in chart %}
+                            Insurance provider distribution analysis showing market share and preferred providers in your dataset.
+                        {% elif 'blood' in chart %}
+                            Blood group distribution analysis helps understand genetic diversity and blood supply requirements.
+                        {% elif 'medication' in chart %}
+                            Medication frequency analysis reveals the most commonly prescribed drugs in your healthcare records.
+                        {% elif 'test' in chart %}
+                            Test result patterns showing distribution of normal, abnormal, and inconclusive results across patients.
+                        {% elif 'admission' in chart %}
+                            Admission type analysis showing emergency, elective, and urgent care patterns in your facility.
+                        {% else %}
+                            Analysis visualization generated from your healthcare dataset. Explore patterns and trends in patient care.
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            {% else %}
+            <!-- Placeholder when no chart exists - this is the proper else block -->
+            <div class="placeholder-card" id="placeholderCard">
+                <i class="fas fa-chart-line"></i>
+                <h4>No Analysis Generated Yet</h4>
+                <p class="text-muted">Please upload a CSV dataset and select an analysis type from the sidebar.</p>
+                <div class="mt-3">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <span class="badge bg-primary bg-opacity-25 text-primary p-2">📊 Medical Condition</span>
+                                <span class="badge bg-primary bg-opacity-25 text-primary p-2">📈 Age Distribution</span>
+                                <span class="badge bg-primary bg-opacity-25 text-primary p-2">🥧 Gender Analysis</span>
+                                <span class="badge bg-primary bg-opacity-25 text-primary p-2">💰 Billing Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Tips - Visible only when no chart is present -->
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body text-center">
+                            <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                            <h6>Step 1: Upload CSV</h6>
+                            <small class="text-muted">Upload your healthcare dataset</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-simple fa-2x text-primary mb-2"></i>
+                            <h6>Step 2: Select Analysis</h6>
+                            <small class="text-muted">Choose from 10+ analysis types</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body text-center">
+                            <i class="fas fa-eye fa-2x text-primary mb-2"></i>
+                            <h6>Step 3: View Insights</h6>
+                            <small class="text-muted">Get instant visualizations</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            <!-- End of corrected if-else structure -->
+        </div>
+    </div>
+</div>
+
+<script>
+
+const uploadForm =
+    document.getElementById('uploadForm');
+
+const fileInput =
+    document.getElementById('fileInput');
+
+if (uploadForm) {
+
+    uploadForm.addEventListener('submit', function(e) {
+
+        if (!fileInput.value) {
+
+            e.preventDefault();
+
+            alert('Please select CSV file');
+
+        }
+
+    });
+
+}
+
+</script>
+
+<!-- Flash Messages Container -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 2000; max-width: 350px;">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-lg rounded-4" role="alert" style="border-left: 4px solid {% if category == 'success' %}#28a745{% elif category == 'danger' %}#dc3545{% else %}#ffc107{% endif %};">
+            <i class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %} me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endwith %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const uploadForm =
+    document.getElementById('uploadForm');
+
+const fileInput =
+    document.getElementById('fileInput');
+
+const graphContainer =
+    document.getElementById('graphContainer');
+
+if (uploadForm) {
+
+    uploadForm.addEventListener('submit', function(e) {
+
+        if (!fileInput.value) {
+
+            e.preventDefault();
+
+            alert('Please select CSV file');
+
+            return;
+
+        }
+
+        // Loading Animation
+        showLoadingAnimation();
+
+    });
+
+}
+
+// Analysis buttons animation
+const analysisButtons =
+    document.querySelectorAll('.analysis-btn');
+
+analysisButtons.forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        showLoadingAnimation();
+
+    });
+
+});
+
+function showLoadingAnimation() {
+
+    graphContainer.innerHTML = `
+
+        <div class="d-flex justify-content-center align-items-center"
+             style="height: 80vh;">
+
+            <div class="text-center">
+
+                <div class="loading-spinner mb-4"></div>
+
+                <h3 class="fw-bold text-primary">
+                    Generating Analysis...
+                </h3>
+
+                <p class="text-muted">
+                    Please wait while AI processes your healthcare dataset
+                </p>
+
+                <div class="mt-4">
+
+                    <div class="progress"
+                         style="height: 10px; width: 300px; border-radius: 20px;">
+
+                        <div class="progress-bar progress-bar-striped progress-bar-animated"
+                             style="width: 100%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
